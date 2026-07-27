@@ -1,0 +1,82 @@
+*** Begin Patch
+*** Update File: src/App.jsx
+@@
+-import React from 'react';
+-import './styles.css';
+-
+-function App() {
+-  // consolidated App with auth + capture
+-  return (
+-    <div>/* existing app content */</div>
+-  );
+-}
+-
+-export default App;
++import React from 'react';
++import './styles.css';
++import Login from './components/Login';
++import Capture from './components/Capture';
++
++function App() {
++  return (
++    <div>
++      <Login />
++      <Capture />
++    </div>
++  );
++}
++
++export default App;
+*** End Patch
+*** Begin Patch
+*** Add File: src/components/Login.jsx
++import React, { useState } from 'react';
++
++export default function Login() {
++  const [email, setEmail] = useState('');
++  const [password, setPassword] = useState('');
++
++  const handleSubmit = async (e) => {
++    e.preventDefault();
++    // existing login logic moved here
++  };
++
++  return (
++    <form onSubmit={handleSubmit} className="login-form">
++      <h2>Login</h2>
++      <label>Email<input value={email} onChange={(e) => setEmail(e.target.value)} /></label>
++      <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
++      <button type="submit">Log in</button>
++    </form>
++  );
++}
++
+*** End Patch
+*** Begin Patch
+*** Add File: src/components/Capture.jsx
++import React, { useState } from 'react';
++
++export default function Capture() {
++  const [name, setName] = useState('');
++  const [email, setEmail] = useState('');
++  const [company, setCompany] = useState('');
++  const [note, setNote] = useState('');
++
++  const handleSubmit = async (e) => {
++    e.preventDefault();
++    // existing capture logic moved here
++  };
++
++  return (
++    <form onSubmit={handleSubmit} className="capture-form">
++      <h2>Capture Lead</h2>
++      <label>Name<input value={name} onChange={(e) => setName(e.target.value)} /></label>
++      <label>Email<input value={email} onChange={(e) => setEmail(e.target.value)} /></label>
++      <label>Company<input value={company} onChange={(e) => setCompany(e.target.value)} /></label>
++      <label>Note<textarea value={note} onChange={(e) => setNote(e.target.value)} /></label>
++      <button type="submit">Capture</button>
++    </form>
++  );
++}
++
+*** End Patch
