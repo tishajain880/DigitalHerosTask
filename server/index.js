@@ -169,9 +169,11 @@ app.post('/api/auth/login', async (request, response) => {
   const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '1h' });
   return response.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
 });
-
 app.get('/api/auth/me', authenticate, (request, response) => {
   const currentUser = users.find((user) => user.id === request.user.id);
+  if (!currentUser) {
+    return response.status(401).json({ error: 'Session is no longer valid. Please log in again.' });
+  }
   return response.json({ user: { id: currentUser.id, name: currentUser.name, email: currentUser.email, role: currentUser.role } });
 });
 
