@@ -490,6 +490,9 @@
               </section>
             ) : null}
           </main>
+          <footer className="footer">
+            <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">Built for Digital Heroes Training Task</a>
+          </footer>
         </div>
       </>
     );
