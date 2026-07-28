@@ -126,5 +126,10 @@ npm test
 ### Credentials file
 - Demo credentials are also available in the repository: [credentials.txt](credentials.txt). Use these for quick manual testing of admin and member flows.
 
+
 ## Deployment
-The project is ready to be deployed to Render, Railway, or similar free-tier services.
+Live app: https://digital-heroes-lead-platform-e0r1.onrender.com/
+
+**Notes on the free-tier deployment:**
+- The instance spins down after ~15 minutes of inactivity. The first request after idle may take 20–30 seconds while it wakes up — this is a free-tier limitation, not an app bug.
+- Persistence (`data/users.json`, `data/leads.json`) uses the local filesystem, which is ephemeral on Render's free tier — data resets whenever the service is redeployed (a new build/push). It does *not* reset from normal idle spin-down/wake-up, only from an actual redeploy. If your browser holds a login token from before a redeploy, you may see a brief error on load — logging in again resolves it immediately. A production deployment would use a managed database (e.g. Postgres or MongoDB Atlas) instead.
